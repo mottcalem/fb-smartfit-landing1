@@ -62,3 +62,13 @@
 @media(prefers-reduced-motion:reduce){.hero-opening,.scroll-ready .hero-opening{opacity:1;transform:translateX(-50%);will-change:auto}.highlight-card>img,.highlight-card summary span{transition:none}.highlight-card:hover>img{transform:none}.surface-card>img,.surface-card:hover>img{transform:rotate(-24deg) scale(1.15)}.support-detail-card>img,.support-detail-card:hover>img{transform:rotate(-26deg) scale(1.24)}}
 .surface-card .highlight-title>p{color:#c5d3d6}
 @media(max-width:700px){.scene-caption,.scroll-ready .scene-caption{display:none}}
+
+button.card-image {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+button.card-image:focus-visible {
+  outline-offset: -5px;
+}

@@ -111,6 +111,7 @@ document.addEventListener('click',event=>{
   if(button.dataset.feature){feature(button.dataset.feature,true);return;}
   if(button.dataset.view){setView(button.dataset.view);return;}
   if(button.dataset.buy){buy(button.dataset.buy);return;}
+  if (button.hasAttribute('data-order-info')) { openDialog('info-dialog'); return; }
   if(button.dataset.selectModel){
     const model = button.dataset.selectModel;
     if (model !== purchaseModel) tracking?.viewItem(trackingItem(model, selectedSize));
@@ -144,7 +145,8 @@ document.querySelectorAll('.faq-list details').forEach((question, index) => {
   });
 });
 $('open-cart').addEventListener('click',()=>{renderCart();openDialog('cart-dialog');});
-$('return-info').addEventListener('click',()=>openDialog('info-dialog'));
 document.querySelectorAll('dialog').forEach(dialog=>dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();}));
-new IntersectionObserver(entries=>{const hero=entries[0];$('sticky-buy').hidden=hero.isIntersecting||hero.boundingClientRect.top>0;},{threshold:0}).observe(document.querySelector('.hero'));
+new IntersectionObserver(([hero]) => {
+  $('sticky-buy').toggleAttribute('data-hero-visible', hero.isIntersecting || hero.boundingClientRect.top > 0);
+}, { threshold: 0 }).observe(document.querySelector('.hero'));
 feature(featured);renderCart();
