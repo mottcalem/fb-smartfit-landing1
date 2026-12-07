@@ -61,7 +61,6 @@
   function checkoutUrl(items) {
     var path = items.map(function (i) { return i.variantId + ':' + (i.qty || 1); }).join(',');
     var q = new URLSearchParams();
-    q.set('storefront', 'true');
     q.set('attributes[lp]', CFG.variant || 'unknown');
     PASS.forEach(function (k) { if (PARAMS[k]) q.set(k, PARAMS[k]); });
     return SHOP + '/cart/' + path + '?' + q.toString();
@@ -85,12 +84,10 @@
       log('add_to_cart', items);
     },
 
-    // Sepetteki Shopify bağlantısı yeni sekmede açılır.
-    beginCheckout: function (items) {
-      fbq('track', 'InitiateCheckout', toMeta(items), { eventID: eventId('ic') });
-      gtag('event', 'begin_checkout', toGa(items));
+    // Bu, LP tıklamasıdır. Ödeme başlangıcını Shopify checkout ölçer.
+    checkoutClick: function () {
       if (w.clarity) w.clarity('event', 'checkout_click');
-      log('begin_checkout', items);
+      log('checkout_click');
     },
 
     // Yardımcı adımlar (model bulucu tamamlandı, SSS açıldı vb.)

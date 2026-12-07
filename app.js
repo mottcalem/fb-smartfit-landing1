@@ -71,7 +71,7 @@ function renderPurchase(){
   $('size-grid').innerHTML=sizes.map(([size,range])=>`<label class="size-option"><input type="radio" name="size" value="${size}" ${selectedSize===size?'checked':''}><span>${size}<small>${range}</small></span></label>`).join('');
   $('add-cart').disabled=!selectedSize;
   $('add-cart').textContent=selectedSize?'Sepete ekle · 4.900 TL':'Önce numaranı seç';
-  $('purchase-note').textContent='Ödeme için sepetin Shopify mağazamızda yeni sekmede açılır.';
+  $('purchase-note').textContent='Shopify ödeme sayfası bu sekmede açılır.';
 }
 function buy(model){
   purchaseModel=validModel(model)?model:featured;
@@ -86,7 +86,7 @@ function renderCart(){
   $('cart-total').textContent=money(count*4900);
   const items = cart.map(({ model, size, quantity }) => trackingItem(model, size, quantity));
   $('checkout-link').href = count
-    ? tracking?.checkoutUrl(items) ?? `https://shop.footbalance.com.tr/cart/${items.map(({ variantId, qty }) => `${variantId}:${qty}`).join(',')}?storefront=true`
+    ? tracking?.checkoutUrl(items) ?? `https://shop.footbalance.com.tr/cart/${items.map(({ variantId, qty }) => `${variantId}:${qty}`).join(',')}`
     : '#';
 }
 function renderQuiz(){
@@ -132,12 +132,12 @@ $('add-cart').addEventListener('click',()=>{
   tracking?.addToCart(trackingItem(purchaseModel, selectedSize));
   renderCart();openDialog('cart-dialog');announce(`SmartFit ${models[purchaseModel].name} sepete eklendi.`);
 });
-const trackCheckout = () => {
-  if (cart.length) tracking?.beginCheckout(cart.map(({ model, size, quantity }) => trackingItem(model, size, quantity)));
+const trackCheckoutClick = () => {
+  if (cart.length) tracking?.checkoutClick();
 };
-$('checkout-link').addEventListener('click', trackCheckout);
+$('checkout-link').addEventListener('click', trackCheckoutClick);
 $('checkout-link').addEventListener('auxclick', event => {
-  if (event.button === 1) trackCheckout();
+  if (event.button === 1) trackCheckoutClick();
 });
 document.querySelectorAll('.faq-list details').forEach((question, index) => {
   question.addEventListener('toggle', () => {
